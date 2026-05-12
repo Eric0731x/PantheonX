@@ -1,0 +1,198 @@
+{
+  "nav": {
+    "members": "会员",
+    "activities": "活动",
+    "benefits": "福利",
+    "about": "关于",
+    "signin": "登录",
+    "join": "免费加入",
+    "myProfile": "我的主页",
+    "myOrders": "我的订单",
+    "operatorPanel": "运营后台",
+    "adminPanel": "管理后台",
+    "signout": "退出登录"
+  },
+  "auth": {
+    "signin": "登录",
+    "join": "注册",
+    "signinTitle": "登录账号",
+    "joinTitle": "创建账号",
+    "email": "邮箱",
+    "emailPlaceholder": "you@example.com",
+    "password": "密码",
+    "passwordPlaceholder": "至少8位字符",
+    "confirmPassword": "确认密码",
+    "nickname": "昵称",
+    "nicknamePlaceholder": "大家怎么称呼你",
+    "inviteCode": "邀请码",
+    "inviteOptional": "（选填）",
+    "inviteCodePlaceholder": "来自赞助会员的邀请码",
+    "submit": "登录",
+    "register": "创建账号",
+    "toRegister": "还没有账号？加入社区",
+    "toLogin": "已有账号？立即登录",
+    "step1": "基本信息",
+    "step2": "设置密码",
+    "step3": "欢迎加入",
+    "welcomeTitle": "欢迎来到 PantheonX",
+    "welcomeDesc": "你的 L1 起点已就绪，参与活动来积累成长值，解锁更高等级。",
+    "goHome": "前往主页"
+  },
+  "error": {
+    "A001": "该邮箱已注册。去登录？",
+    "A002": "邮箱或密码不正确，请重试。",
+    "A003": "您的账号已被暂停，如有疑问请联系客服。",
+    "A004": "请输入有效的邮箱地址。",
+    "A005": "密码至少需要8位字符。",
+    "A006": "两次输入的密码不一致，请重新输入。",
+    "A007": "尝试次数过多，请稍后再试。",
+    "AC001": "本活动已结束，不再接受提交。",
+    "AC002": "您已提交过本次活动。",
+    "AC003": "请填写提交内容后再提交。",
+    "AC004": "提交失败，草稿已保存，请重试。",
+    "AC005": "请填写驳回原因，以便会员改进。",
+    "AC006": "该活动不存在或已被移除。",
+    "B001": "还差 {{deficit}} 积分。继续参与活动来赚取更多。",
+    "B002": "该福利已兑完，请留意补货动态。",
+    "B003": "您已达到该福利的兑换上限。",
+    "B004": "请填写完整的收货信息。",
+    "B005": "请输入有效的手机号码。",
+    "B006": "兑换失败，您的积分未被扣除，请重试。",
+    "B007": "您已收到该等级福利，可在订单中查看。",
+    "AD001": "每个等级的阈值必须大于上一等级。",
+    "AD002": "调整数额不能为0。",
+    "AD003": "请填写冻结原因以便记录存档。",
+    "AD004": "保存失败，原配置仍然有效，请重试。",
+    "G001": "连接失败，请检查网络后重试。",
+    "G002": "您的登录已过期，请重新登录。",
+    "G003": "您没有权限访问该页面。",
+    "G004": "服务出现异常，我们正在处理，请稍后重试。",
+    "G005": "这个页面不存在。"
+  },
+  "level": {
+    "L1": { "name": "见习会员" },
+    "L2": { "name": "活跃会员" },
+    "L3": { "name": "核心会员" },
+    "L4": { "name": "资深会员" },
+    "L5": { "name": "荣誉会员" }
+  },
+  "activity": {
+    "status": {
+      "pending": "待审核",
+      "active": "进行中",
+      "ended": "已结束",
+      "rejected": "已驳回"
+    },
+    "type": {
+      "checkin": "签到",
+      "cobuilding": "共建",
+      "sharing": "分享",
+      "submission": "提交",
+      "qa": "问答"
+    },
+    "settle": {
+      "auto": "自动结算",
+      "audit": "审核后结算"
+    },
+    "join": "参与活动",
+    "submit": "提交产出",
+    "submitting": "提交中",
+    "submitSuccess": "提交成功",
+    "viewSubmission": "查看提交",
+    "ended": "已结束",
+    "underReview": "审核中",
+    "approved": "已通过",
+    "rejected": "已驳回"
+  },
+  "benefit": {
+    "cta": {
+      "redeem": "立即兑换",
+      "insufficient": "积分不足",
+      "outOfStock": "已兑完",
+      "limitReached": "已达上限"
+    },
+    "type": {
+      "virtual": "虚拟",
+      "physical": "实物"
+    },
+    "pool": {
+      "level": "等级福利",
+      "exchange": "积分兑换"
+    },
+    "stock": "库存：{{count}}",
+    "cost": "{{cost}} 积分",
+    "copyCode": "复制兑换码",
+    "codeCopied": "已复制"
+  },
+  "order": {
+    "status": {
+      "pending": "待发货",
+      "shipped": "已发货",
+      "delivered": "已签收"
+    },
+    "source": {
+      "level_grant": "等级福利",
+      "points_exchange": "积分兑换"
+    },
+    "viewOrder": "查看订单",
+    "trackingNo": "物流单号"
+  },
+  "record": {
+    "audit": {
+      "approve": "通过",
+      "reject": "驳回",
+      "remark": "驳回原因",
+      "remarkPlaceholder": "请填写驳回原因，以便会员改进（至少10字）"
+    },
+    "auditStatus": {
+      "pending": "待审核",
+      "approved": "已通过",
+      "rejected": "已驳回"
+    }
+  },
+  "member": {
+    "level": "等级",
+    "growth": "成长值",
+    "points": "积分",
+    "status": {
+      "active": "正常",
+      "frozen": "已冻结"
+    },
+    "freeze": "冻结账号",
+    "unfreeze": "解冻",
+    "adjustScore": "调整积分"
+  },
+  "common": {
+    "loading": "加载中",
+    "save": "保存",
+    "cancel": "取消",
+    "confirm": "确认",
+    "edit": "编辑",
+    "delete": "删除",
+    "search": "搜索",
+    "filter": "筛选",
+    "all": "全部",
+    "empty": "暂无数据",
+    "retry": "重试",
+    "back": "返回",
+    "goHome": "回到首页",
+    "submit": "提交",
+    "reset": "重置",
+    "page": "第 {{page}} 页",
+    "total": "共 {{total}} 条",
+    "copySuccess": "已复制到剪贴板"
+  },
+  "page": {
+    "home": "我的主页",
+    "activities": "活动",
+    "benefits": "福利商城",
+    "orders": "我的订单",
+    "records": "参与记录",
+    "scoreDetails": "成长值明细",
+    "profile": "个人资料",
+    "operator": "运营后台",
+    "admin": "管理后台",
+    "403": "无权限",
+    "404": "页面不存在"
+  }
+}

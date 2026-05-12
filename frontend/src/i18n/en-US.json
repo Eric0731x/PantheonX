@@ -1,0 +1,198 @@
+{
+  "nav": {
+    "members": "Members",
+    "activities": "Activities",
+    "benefits": "Benefits",
+    "about": "About",
+    "signin": "Sign In",
+    "join": "Join Free",
+    "myProfile": "My Profile",
+    "myOrders": "My Orders",
+    "operatorPanel": "Operator Panel",
+    "adminPanel": "Admin Panel",
+    "signout": "Sign Out"
+  },
+  "auth": {
+    "signin": "Sign In",
+    "join": "Register",
+    "signinTitle": "Sign In to Your Account",
+    "joinTitle": "Create an Account",
+    "email": "Email",
+    "emailPlaceholder": "you@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "confirmPassword": "Confirm Password",
+    "nickname": "Nickname",
+    "nicknamePlaceholder": "What should we call you?",
+    "inviteCode": "Invite Code",
+    "inviteOptional": "(optional)",
+    "inviteCodePlaceholder": "Invite code from a sponsor member",
+    "submit": "Sign In",
+    "register": "Create Account",
+    "toRegister": "No account? Join the community",
+    "toLogin": "Already have an account? Sign in",
+    "step1": "Basic Info",
+    "step2": "Set Password",
+    "step3": "Welcome",
+    "welcomeTitle": "Welcome to PantheonX",
+    "welcomeDesc": "Your L1 starting point is ready. Participate in activities to earn growth value and unlock higher levels.",
+    "goHome": "Go to Home"
+  },
+  "error": {
+    "A001": "This email is already registered. Sign in?",
+    "A002": "Incorrect email or password. Please try again.",
+    "A003": "Your account has been suspended. Please contact support.",
+    "A004": "Please enter a valid email address.",
+    "A005": "Password must be at least 8 characters.",
+    "A006": "Passwords do not match. Please try again.",
+    "A007": "Too many attempts. Please try again later.",
+    "AC001": "This activity has ended and is no longer accepting submissions.",
+    "AC002": "You have already submitted for this activity.",
+    "AC003": "Please fill in the submission content before submitting.",
+    "AC004": "Submission failed. Your draft has been saved. Please try again.",
+    "AC005": "Please provide a rejection reason for the member to improve.",
+    "AC006": "This activity does not exist or has been removed.",
+    "B001": "You need {{deficit}} more points. Keep participating in activities to earn more.",
+    "B002": "This benefit is out of stock. Stay tuned for restocking.",
+    "B003": "You have reached the redemption limit for this benefit.",
+    "B004": "Please complete all shipping information.",
+    "B005": "Please enter a valid phone number.",
+    "B006": "Redemption failed. Your points were not deducted. Please try again.",
+    "B007": "You have already received this level benefit. View it in your orders.",
+    "AD001": "Each level threshold must be greater than the previous level.",
+    "AD002": "Adjustment amount cannot be zero.",
+    "AD003": "Please provide a freeze reason for record keeping.",
+    "AD004": "Save failed. The previous configuration is still active. Please try again.",
+    "G001": "Connection failed. Please check your network and try again.",
+    "G002": "Your session has expired. Please sign in again.",
+    "G003": "You do not have permission to access this page.",
+    "G004": "An error occurred. We are working on it. Please try again later.",
+    "G005": "This page does not exist."
+  },
+  "level": {
+    "L1": { "name": "Apprentice" },
+    "L2": { "name": "Active Member" },
+    "L3": { "name": "Core Member" },
+    "L4": { "name": "Senior Member" },
+    "L5": { "name": "Honorary Member" }
+  },
+  "activity": {
+    "status": {
+      "pending": "Pending",
+      "active": "Active",
+      "ended": "Ended",
+      "rejected": "Rejected"
+    },
+    "type": {
+      "checkin": "Check-in",
+      "cobuilding": "Co-building",
+      "sharing": "Sharing",
+      "submission": "Submission",
+      "qa": "Q&A"
+    },
+    "settle": {
+      "auto": "Auto Settlement",
+      "audit": "Audit Settlement"
+    },
+    "join": "Join Activity",
+    "submit": "Submit",
+    "submitting": "Submitting",
+    "submitSuccess": "Submitted Successfully",
+    "viewSubmission": "View Submission",
+    "ended": "Ended",
+    "underReview": "Under Review",
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "benefit": {
+    "cta": {
+      "redeem": "Redeem Now",
+      "insufficient": "Insufficient Points",
+      "outOfStock": "Out of Stock",
+      "limitReached": "Limit Reached"
+    },
+    "type": {
+      "virtual": "Virtual",
+      "physical": "Physical"
+    },
+    "pool": {
+      "level": "Level Benefit",
+      "exchange": "Points Exchange"
+    },
+    "stock": "Stock: {{count}}",
+    "cost": "{{cost}} points",
+    "copyCode": "Copy Code",
+    "codeCopied": "Copied"
+  },
+  "order": {
+    "status": {
+      "pending": "Pending Shipment",
+      "shipped": "Shipped",
+      "delivered": "Delivered"
+    },
+    "source": {
+      "level_grant": "Level Benefit",
+      "points_exchange": "Points Exchange"
+    },
+    "viewOrder": "View Order",
+    "trackingNo": "Tracking Number"
+  },
+  "record": {
+    "audit": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "remark": "Rejection Reason",
+      "remarkPlaceholder": "Please provide a rejection reason for the member to improve (at least 10 characters)"
+    },
+    "auditStatus": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "member": {
+    "level": "Level",
+    "growth": "Growth Value",
+    "points": "Points",
+    "status": {
+      "active": "Active",
+      "frozen": "Frozen"
+    },
+    "freeze": "Freeze Account",
+    "unfreeze": "Unfreeze",
+    "adjustScore": "Adjust Score"
+  },
+  "common": {
+    "loading": "Loading",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "empty": "No data",
+    "retry": "Retry",
+    "back": "Back",
+    "goHome": "Go to Home",
+    "submit": "Submit",
+    "reset": "Reset",
+    "page": "Page {{page}}",
+    "total": "Total {{total}}",
+    "copySuccess": "Copied to clipboard"
+  },
+  "page": {
+    "home": "My Profile",
+    "activities": "Activities",
+    "benefits": "Benefits Store",
+    "orders": "My Orders",
+    "records": "Participation Records",
+    "scoreDetails": "Growth Value Details",
+    "profile": "Personal Profile",
+    "operator": "Operator Panel",
+    "admin": "Admin Panel",
+    "403": "Forbidden",
+    "404": "Page Not Found"
+  }
+}

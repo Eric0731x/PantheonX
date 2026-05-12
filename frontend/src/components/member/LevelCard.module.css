@@ -1,0 +1,20 @@
+.card {
+  border: 1px solid var(--color-deep-graphite); border-radius: 16px;
+  padding: 32px; display: flex; flex-direction: column; gap: 24px;
+}
+.top { display: flex; align-items: center; gap: 16px; }
+.badge {
+  display: inline-flex; flex-direction: column; align-items: center;
+  border: 1px solid; border-radius: 12px; padding: 12px 20px;
+  min-width: 80px;
+}
+.levelCode { font-weight: 600; font-size: 28px; letter-spacing: -0.5px; }
+.levelName { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-faded-steel); margin-top: 2px; }
+.nickname { font-size: 24px; font-weight: 600; letter-spacing: -0.48px; }
+.stats { display: flex; align-items: center; gap: 24px; }
+.divider { width: 1px; height: 36px; background: var(--color-deep-graphite); }
+.stat { display: flex; flex-direction: column; gap: 4px; }
+.statVal { font-size: 28px; font-weight: 600; letter-spacing: -0.56px; color: var(--color-frosted-canvas); }
+.statLbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-faded-steel); }
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.progressLabel { font-family: var(--font-mono); font-size: 11px; color: var(--color-faded-steel); }
