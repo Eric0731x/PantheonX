@@ -39,6 +39,15 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 curl http://localhost:3000/health   # {"status":"ok","ts":...}
 ```
 
+### Frontend development
+```bash
+cd frontend
+cp .env.example .env.local   # Set VITE_API_BASE_URL if backend is not on localhost:3000
+npm install
+npm run dev     # Vite dev server, http://localhost:5173 (proxies /api → localhost:3000)
+npm run build   # tsc + Vite production build → dist/
+```
+
 ## Architecture
 
 ```
@@ -46,10 +55,19 @@ PantheonX/
 ├── backend/src/          # Express + TypeScript + Sequelize API
 ├── database/             # schema.sql (7 tables) + seed.sql (L1–L5 rules + admin)
 ├── docker-compose.yml    # MySQL 8.0; auto-runs schema + seed on first start
-└── frontend/             # No-build React 18 + Babel standalone (CDN)
-    ├── index.html        # Injects window.PANTHEONX_API_BASE
-    ├── bundle.jsx        # Full app — no separate component files
-    └── styles.css        # Dark Playground design system
+└── frontend/             # Vite 6 + React 18 + TypeScript 5 SPA
+    ├── index.html        # Vite entry point
+    ├── styles.css        # Dark Playground design tokens (imported by globals.css)
+    └── src/
+        ├── api/          # Axios instances + per-resource API functions
+        ├── components/   # global/ (Navbar, AppLayout, EmptyState) · member/ · operator/
+        ├── i18n/         # zh-CN.json + en-US.json + i18next init
+        ├── pages/        # public/ · member/ · operator/ · admin/
+        ├── routes/       # createBrowserRouter config + RouteGuard (RBAC)
+        ├── stores/       # Zustand: authStore · themeStore · langStore
+        ├── styles/       # globals.css — imports styles.css + utility classes
+        ├── types/        # TypeScript types aligned with backend models
+        └── utils/        # format.ts (Intl) · toast.ts (Ant Design message)
 ```
 
 ### Backend request flow
@@ -96,12 +114,22 @@ Fields encrypted at rest: `member.phone`, `exchange_order.shipping_phone`, `exch
 - Errors: `BizError` (code, message, httpStatus) caught by `errorHandler`
 
 ### Frontend–backend coupling
-`bundle.jsx` uses:
-- `apiFetch(path, options)` — adds `Authorization: Bearer <token>` from `localStorage('px_token')`
-- `useApiData(path, deps)` — React hook returning `{ data, loading, error }` with cancellation
-- Session restore on mount via `GET /auth/me`
-- Static fallback data in every section if API is unreachable (landing page works offline)
-- `window.PANTHEONX_API_BASE` set in `index.html` — override to change API target
+`src/api/client.ts` — Axios instance with two interceptors:
+- Request: attaches `Authorization: Bearer <token>` from `localStorage('px_token')`
+- Response: on 401, removes token and dispatches `px:session-expired` custom event → global Modal in AppLayout
+
+`src/stores/authStore.ts` — Zustand (persisted): `login()` / `register()` / `logout()` / `refreshUser()`. Token also kept in `localStorage('px_token')` for the Axios interceptor.
+
+Route → API mapping:
+- Landing page loads stats from `GET /config/stats` and levels from `GET /config/levels`; all sections have static fallback so the page renders offline
+- Member pages load their data via `src/api/*.ts` wrappers (activities, benefits, orders, records, config)
+- `VITE_API_BASE_URL` env var overrides the default `http://localhost:3000/api/v1`
+
+### Frontend pages (27 total)
+- **Public**: `/` Landing · `/login` · `/register` · `/403` · `/404`
+- **Member** (role ≥ member): `/home` · `/activities` · `/activities/:id` · `/records` · `/score-details` · `/benefits` · `/benefits/:id` · `/benefits/:id/redeem` · `/orders` · `/profile` · `/activities/new`
+- **Operator** (role ≥ operator): `/operator` · `/operator/activities` · `/operator/records` · `/operator/benefits` · `/operator/orders` · `/operator/members`
+- **Admin** (role = admin): `/admin/levels` · `/admin/members`
 
 ## Database
 
@@ -112,6 +140,7 @@ Default admin: `admin@ai-community.com` / `Admin@123456` (role: `admin`) — **c
 
 ## Key env vars
 
+### Backend (`backend/.env`)
 | Var | Notes |
 |---|---|
 | `ENCRYPTION_KEY` | 64-char hex (32 bytes). If missing, `encrypt()`/`decrypt()` throw at runtime |
@@ -119,3 +148,10 @@ Default admin: `admin@ai-community.com` / `Admin@123456` (role: `admin`) — **c
 | `JWT_EXPIRES_IN` | Default `7d` |
 | `CORS_ORIGIN` | Default `*`; restrict in production |
 | `LOG_DIR` | Default `./logs`; contains `combined.log`, `error.log`, `tracker.log` |
+
+### Frontend (`frontend/.env.local`)
+| Var | Notes |
+|---|---|
+| `VITE_API_BASE_URL` | Default `http://localhost:3000/api/v1`; Vite dev server also proxies `/api` to port 3000 |
+| `VITE_DEFAULT_LANG` | `zh-CN` (default) or `en-US` |
+| `VITE_DEFAULT_THEME` | `light` or `dark` |
